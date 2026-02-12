@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design - Concept Design</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #777;
+            line-height: 1.625em;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Roboto', sans-serif;
+            color: #222;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 20px 0;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: #222;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            margin-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #f39c12;
+        }
+
+        /* Hero Section */
+        .banner-area {
+            background-image: url('https://i0.wp.com/picjumbo.com/wp-content/uploads/green-natural-background-with-wooden-surface-free-image.jpeg?w=2210&quality=70');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            /* Full viewport height */
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .banner-area::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            /* Dark overlay */
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .banner-content h1 {
+            color: #fff;
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #eee;
+        }
+
+        .primary-btn {
+            background: #f39c12;
+            color: #fff;
+            padding: 12px 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .primary-btn:hover {
+            background: #222;
+            color: #fff;
+        }
+
+        /* Services Section */
+        .service-area {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: #777;
+        }
+
+        .single-service {
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 30px;
+            border: 1px solid #eee;
+        }
+
+        .single-service:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .single-service .thumb {
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .single-service .thumb img {
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .single-service:hover .thumb img {
+            transform: scale(1.1);
+        }
+
+        .single-service h4 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .single-service:hover h4 {
+            color: #f39c12;
+        }
+
+        /* Features Section */
+        .feature-area {
+            padding: 100px 0;
+            background: #f9f9ff;
+        }
+
+        .single-feature {
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .single-feature:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .single-feature .icon {
+            font-size: 30px;
+            color: #f39c12;
+            margin-right: 20px;
+            padding-top: 5px;
+        }
+
+        .single-feature .desc h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .single-feature .desc p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .callto-area {
+            background: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4f9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            padding: 100px 0;
+            position: relative;
+            text-align: center;
+        }
+
+        .callto-area::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .callto-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .callto-content h1 {
+            color: #fff;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .callto-content p {
+            color: #eee;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        .footer-area {
+            background: #222;
+            padding: 80px 0 40px;
+            color: #fff;
+        }
+
+        .footer-title {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-text {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            color: #fff;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #f39c12;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">INTERIOR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Service</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="banner-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="banner-content text-center">
+                        <h1>Precise concept design <br> for stylish living</h1>
+                        <p>If you are looking at blank cassettes on the web, you may be very confused at the difference
+                            in price. You may see some for as low as $.17 each. You may be saying to yourself.</p>
+                        <a href="#" class="primary-btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="service-area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="section-title">
+                        <h2>What we offer to our clients</h2>
+                        <p>Who are in extremely love with eco friendly system.</p>
+                    </div>
+                </div>
+            </div>
+            
+</body>
+</html>
